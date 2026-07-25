@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const MODEL = 'deepseek-chat';
+const MODEL = 'deepseek-v4-pro';
 
 function loadIndustrySnapshot() {
   const p = path.join(process.cwd(), 'data', 'industry-snapshot.md');
