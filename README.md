@@ -5,7 +5,7 @@
 ## 目录结构
 
 - `index.html` / `style.css` / `app.js`：前端页面（纯静态，无需构建）
-- `api/chat.js`：Vercel Serverless 函数，代理调用 Anthropic API（保护你的 API Key 不暴露给浏览器）
+- `api/chat.js`：Vercel Serverless 函数，代理调用 DeepSeek API（保护你的 API Key 不暴露给浏览器）
 - `data/industry-snapshot.md`：行业趋势快照，每 6-12 个月人工更新一次，AI 生成规划时会读取这份文件
 
 ## 部署步骤（首次上线）
@@ -13,8 +13,8 @@
 1. 把这个文件夹推送到你的 GitHub 仓库
 2. 在 Vercel 里 "Add New Project" → 选择这个仓库 → 直接 Deploy（无需改任何构建设置）
 3. 部署完成后，进入 Vercel 项目 → Settings → Environment Variables，添加：
-   - Key: `ANTHROPIC_API_KEY`
-   - Value: 你的 Anthropic API Key（`sk-ant-...`）
+   - Key: `DEEPSEEK_API_KEY`
+   - Value: 你在 platform.deepseek.com 申请的 API Key（`sk-...`）
 4. 添加完环境变量后，回到 Deployments，点最新一条部署右侧的 "..." → Redeploy（环境变量只有重新部署后才会生效）
 5. 部署成功后会得到一个 `https://xxx.vercel.app` 网址，手机浏览器打开，可以"添加到主屏幕"
 

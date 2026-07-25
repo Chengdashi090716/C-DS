@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const MODEL = 'claude-sonnet-5';
+const MODEL = 'deepseek-chat';
 
 function loadIndustrySnapshot() {
   const p = path.join(process.cwd(), 'data', 'industry-snapshot.md');
@@ -50,9 +50,9 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {
-    res.status(500).json({ error: '服务器未配置 ANTHROPIC_API_KEY，请在 Vercel 项目设置的 Environment Variables 里添加。' });
+    res.status(500).json({ error: '服务器未配置 DEEPSEEK_API_KEY，请在 Vercel 项目设置的 Environment Variables 里添加。' });
     return;
   }
 
@@ -66,32 +66,30 @@ module.exports = async function handler(req, res) {
 
     const systemPrompt = buildSystemPrompt(profile, currentPlan);
 
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await fetch('https://api.deepseek.com/chat/completions', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
+        authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 4096,
-        system: systemPrompt,
-        messages: messages.map((m) => ({ role: m.role, content: m.content })),
+        messages: [
+          { role: 'system', content: systemPrompt },
+          ...messages.map((m) => ({ role: m.role, content: m.content })),
+        ],
       }),
     });
 
     if (!response.ok) {
       const errText = await response.text();
-      res.status(response.status).json({ error: `Anthropic API 错误: ${errText}` });
+      res.status(response.status).json({ error: `DeepSeek API 错误: ${errText}` });
       return;
     }
 
     const data = await response.json();
-    const text = (data.content || [])
-      .filter((block) => block.type === 'text')
-      .map((block) => block.text)
-      .join('\n');
+    const text = data.choices?.[0]?.message?.content || '';
 
     res.status(200).json({ text });
   } catch (err) {
