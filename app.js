@@ -2,8 +2,8 @@
 const QUESTIONS = [
   {
     id: 'q1',
-    text: '一个项目做完，最让你有成就感的部分是？',
-    type: 'single',
+    text: '一个项目做完，最让你有成就感的部分是？（可多选）',
+    type: 'multi',
     options: [
       { v: 'content', t: '想出来的选题/文案/画面被很多人喜欢' },
       { v: 'data', t: '看数据发现规律，把转化率做上去了' },
@@ -14,8 +14,8 @@ const QUESTIONS = [
   },
   {
     id: 'q2',
-    text: '在广播电视学的课程/作业里，你相对更擅长（或更喜欢）哪一类？',
-    type: 'single',
+    text: '在广播电视学的课程/作业里，你相对更擅长（或更喜欢）哪一类？（可多选）',
+    type: 'multi',
     options: [
       { v: 'content', t: '拍摄剪辑、短视频/图文内容创作' },
       { v: 'brand', t: '策划提案、讲故事、做整体创意' },
@@ -25,8 +25,8 @@ const QUESTIONS = [
   },
   {
     id: 'q3',
-    text: '如果要你每天面对，你更能接受哪种工作节奏？',
-    type: 'single',
+    text: '如果要你每天面对，你更能接受哪种工作节奏？（可多选）',
+    type: 'multi',
     options: [
       { v: 'content', t: '内容日更、追热点，变化快但有创作乐趣' },
       { v: 'data', t: '盯数据报表、做AB测试，偏理性重复但精细' },
@@ -36,8 +36,8 @@ const QUESTIONS = [
   },
   {
     id: 'q4',
-    text: '对"数字和逻辑"类工作（Excel、数据分析、投放优化）的感觉是？',
-    type: 'single',
+    text: '对"数字和逻辑"类工作（Excel、数据分析、投放优化）的感觉是？（可多选）',
+    type: 'multi',
     options: [
       { v: 'data', t: '还挺喜欢的，愿意深入学' },
       { v: 'mid', t: '能接受，但不是强项' },
@@ -46,8 +46,8 @@ const QUESTIONS = [
   },
   {
     id: 'q5',
-    text: '对"陌生社交/谈合作/对接资源"这类事，你的感觉是？',
-    type: 'single',
+    text: '对"陌生社交/谈合作/对接资源"这类事，你的感觉是？（可多选）',
+    type: 'multi',
     options: [
       { v: 'ads', t: '不排斥，甚至有点擅长' },
       { v: 'mid', t: '能做，但更喜欢先把内容/专业能力做好' },
@@ -56,8 +56,8 @@ const QUESTIONS = [
   },
   {
     id: 'q6',
-    text: '关于晋升，你更看重哪种成长曲线？',
-    type: 'single',
+    text: '关于晋升，你更看重哪种成长曲线？（可多选）',
+    type: 'multi',
     options: [
       { v: 'data', t: '专业壁垒高、天花板高，愿意先苦后甜（数据/增长方向）' },
       { v: 'brand', t: '综合能力强、有大局观，走管理路线（品牌方向）' },
@@ -67,7 +67,7 @@ const QUESTIONS = [
   },
   {
     id: 'q7',
-    text: '目前你的技能自评（可多选）',
+    text: '目前你的技能自评',
     type: 'multi',
     options: [
       { v: 'shoot', t: '拍摄/运镜' },
