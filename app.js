@@ -273,6 +273,38 @@ document.getElementById('regen-plan').addEventListener('click', async () => {
   }
 });
 
+document.getElementById('plan-correction-send').addEventListener('click', async () => {
+  const input = document.getElementById('plan-correction-input');
+  const text = input.value.trim();
+  if (!text) return;
+  if (!store.profile) { alert('请先完成问卷'); switchView('quiz'); return; }
+
+  const userMsg = `我要纠正之前档案/规划里不准确的信息：${text}。请结合这个纠正重新生成一份准确的四年规划，并说明相比上一版做了哪些调整。`;
+
+  const history = store.chatHistory;
+  history.push({ role: 'user', content: userMsg });
+  store.chatHistory = history;
+
+  setLoading(true, 'AI 正在根据你的纠正重新调整规划…');
+  try {
+    const reply = await callAI(history.map((m) => ({ role: m.role, content: m.content })));
+    const h2 = store.chatHistory;
+    h2.push({ role: 'assistant', content: reply });
+    store.chatHistory = h2;
+
+    const planHist = store.planHistory;
+    planHist.push({ date: new Date().toISOString(), text: reply, note: '根据用户纠正信息重新生成' });
+    store.planHistory = planHist;
+
+    input.value = '';
+    renderPlan();
+  } catch (e) {
+    alert('提交失败：' + e.message);
+  } finally {
+    setLoading(false);
+  }
+});
+
 // ---------- 对话页 ----------
 function renderChat() {
   const log = document.getElementById('chat-log');
