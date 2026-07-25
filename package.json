@@ -1,0 +1,9 @@
+{
+  "name": "career-compass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "广播电视学转型市场营销 · 四年实习学习路径规划工具",
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

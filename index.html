@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>职业指南针 · 四年营销转型路径</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <h1>职业指南针</h1>
+    <p class="subtitle">广播电视学 → 市场营销 · 四年路径规划</p>
+  </header>
+
+  <main>
+
+    <!-- 问卷 -->
+    <section id="view-quiz" class="view">
+      <h2>职业探索问卷</h2>
+      <p class="hint">先花3分钟回答，帮你更准确地找到最适合的营销细分方向。之后随时可以在"我的档案"里重新填写。</p>
+      <form id="quiz-form"></form>
+      <button id="quiz-submit" class="btn primary">完成问卷，生成我的第一份规划</button>
+    </section>
+
+    <!-- 规划 -->
+    <section id="view-plan" class="view hidden">
+      <h2>我的四年规划</h2>
+      <div class="plan-toolbar">
+        <button id="regen-plan" class="btn secondary">根据最新情况重新生成</button>
+        <span id="plan-date" class="plan-date"></span>
+      </div>
+      <div id="plan-content" class="markdown-body"></div>
+    </section>
+
+    <!-- 对话 -->
+    <section id="view-chat" class="view hidden">
+      <h2>对话追问</h2>
+      <p class="hint">拿到offer了？想法变了？行业有新消息？都可以直接跟它说，它会结合你的档案帮你调整规划。</p>
+      <div id="chat-log"></div>
+      <div class="chat-input-row">
+        <textarea id="chat-input" placeholder="比如：我这学期拿到了一个新媒体运营实习offer，接下来该怎么规划？"></textarea>
+        <button id="chat-send" class="btn primary">发送</button>
+      </div>
+    </section>
+
+    <!-- 历史 -->
+    <section id="view-history" class="view hidden">
+      <h2>规划历史</h2>
+      <p class="hint">每次重新生成规划都会存一个版本，方便你回顾自己想法的变化。</p>
+      <div id="history-list"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-view="quiz">问卷</button>
+    <button class="tab-btn" data-view="plan">规划</button>
+    <button class="tab-btn" data-view="chat">对话</button>
+    <button class="tab-btn" data-view="history">历史</button>
+  </nav>
+
+  <div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <p id="loading-text">AI 正在思考…</p>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
